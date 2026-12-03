@@ -1079,7 +1079,7 @@
           spin: (0.55 + Math.random() * 0.7) * (i % 2 ? 1 : -1),
           delay: Math.random() * 480,
           radius: 360 + Math.random() * 340,
-          ring: 92 + Math.random() * 52,
+          ring: 100 + Math.min(64, entries.length * 2.6) + Math.random() * 46,
           drift: (Math.random() - 0.5) * 90,
           size: 17 + Math.round(Math.random() * 5),
           vx: 0,
@@ -1155,6 +1155,7 @@
       }
 
       // 계정 라벨
+      var fontScale = labels.length > 10 ? Math.max(0.62, 1 - (labels.length - 10) * 0.022) : 1;
       for (var i = 0; i < labels.length; i++) {
         var l = labels[i];
         var st = labelState(l, t);
@@ -1168,7 +1169,7 @@
           st.y = H / 2 + (st.y - H / 2) * (1 + out * 2.6);
         }
         if (alpha <= 0.01) continue;
-        var size = l.size + 3 * st.ease + 4 * st.collapse;
+        var size = (l.size + 3 * st.ease + 4 * st.collapse) * fontScale;
         g.font = '700 ' + size.toFixed(1) + 'px ' + FONT;
         g.textAlign = 'center';
         g.textBaseline = 'middle';

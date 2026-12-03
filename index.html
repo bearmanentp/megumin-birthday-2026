@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 메구밍 생일 특전 나눔 이벤트</title>
+<meta name="description" content="2026 메구밍 생일 기념, 비공식 굿즈(비공굿) 특전 무료 나눔 이벤트. 신청 마감 2026-12-04 23:59 KST.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026 메구밍 생일 특전 나눔 이벤트">
+<meta property="og:description" content="비공굿 특전 무료 나눔 · 당첨 10명 랜덤 추첨 · 신청 마감 2026-12-04 23:59 KST">
+<meta property="og:image" content="assets/megumin-birthday.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%A5%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#apply">신청 바로가기</a>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<header class="site-head">
+  <a class="brand" href="#top">
+    <span class="brand-mark" aria-hidden="true">💥</span>
+    <span class="brand-text">MEGUMIN BIRTHDAY <em>2026</em></span>
+  </a>
+  <nav class="head-nav" aria-label="페이지 안내">
+    <a href="#notice">안내</a>
+    <a href="#apply">신청</a>
+    <a href="#how">진행 방식</a>
+    <button type="button" class="head-admin" id="adminOpenBtn">관리자</button>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-media">
+      <img src="assets/megumin-birthday.png" alt="생일 케이크와 폭렬 마법으로 축하하는 메구밍 일러스트" width="1536" height="1024">
+    </div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <p class="kicker"><span>2026</span> MEGUMIN BIRTHDAY EVENT</p>
+      <h1>2026 메구밍 생일<br><span class="grad">특전 나눔 이벤트</span></h1>
+      <p class="hero-sub">
+        비공식 굿즈(비공굿) 특전을 <strong>무료로 나눔</strong>합니다.<br>
+        신청 마감 <b id="heroDeadline">2026-12-04 23:59 KST</b>
+      </p>
+      <div class="hero-badges">
+        <span class="badge badge-free">무료 나눔</span>
+        <span class="badge">당첨 <b id="heroWinners">10</b>명 추첨</span>
+        <span class="badge badge-warn">배송비 발생 가능</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="#apply" id="heroCta">나눔 신청하기</a>
+        <a class="btn btn-ghost btn-lg" href="#notice">안내 먼저 보기</a>
+      </div>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">SCROLL</div>
+  </section>
+
+  <!-- STATUS -->
+  <section class="panel status-panel" aria-labelledby="statusTitle">
+    <h2 id="statusTitle" class="sr-only">이벤트 현황</h2>
+    <div class="stat-grid">
+      <div class="stat">
+        <span class="stat-label">신청 마감</span>
+        <strong id="statDeadline">—</strong>
+        <span class="stat-note">KST 기준</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">당첨 인원</span>
+        <strong id="statWinners">—</strong>
+        <span class="stat-note">랜덤 추첨</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">현재 신청자</span>
+        <strong id="statApplicants">—</strong>
+        <span class="stat-note">실시간</span>
+      </div>
+      <div class="stat stat-count">
+        <span class="stat-label">남은 시간</span>
+        <strong id="statCountdown" class="countdown">—</strong>
+        <span class="stat-note" id="countdownNote">마감까지</span>
+      </div>
+    </div>
+    <p class="mode-banner" id="modeBanner" hidden></p>
+  </section>
+
+  <!-- NOTICE -->
+  <section class="panel notice-panel" id="notice" aria-labelledby="noticeTitle">
+    <div class="sec-head">
+      <p class="sec-kicker">NOTICE</p>
+      <h2 id="noticeTitle">꼭 확인해 주세요</h2>
+    </div>
+    <ul class="notice-list">
+      <li class="notice-item notice-key">
+        <span class="notice-ico" aria-hidden="true">🎁</span>
+        <div>
+          <b>비공굿(비공식 굿즈) 특전은 무료 나눔으로 진행됩니다.</b>
+          <p>특전 자체에 대한 비용은 받지 않습니다.</p>
+        </div>
+      </li>
+      <li class="notice-item notice-key">
+        <span class="notice-ico" aria-hidden="true">🚚</span>
+        <div>
+          <b>상황에 따라 배송 비용이 부과될 수 있습니다.</b>
+          <p>당첨 후 배송 방식에 따라 배송비가 발생할 수 있으며, 이 경우 별도로 안내드립니다.</p>
+        </div>
+      </li>
+      <li class="notice-item notice-key">
+        <span class="notice-ico" aria-hidden="true">🔒</span>
+        <div>
+          <b>특전 내용은 비밀이며 세트로 지급됩니다.</b>
+          <p>구성은 당첨자에게만 안내되며, 일부만 나누어 드리지 않습니다.</p>
+        </div>
+      </li>
+      <li class="notice-item">
+        <span class="notice-ico" aria-hidden="true">1️⃣</span>
+        <div>
+          <b>1인 1계정으로 신청해 주세요.</b>
+          <p>같은 인스타그램 계정으로는 한 번만 신청됩니다. 중복 신청은 자동으로 걸러집니다.</p>
+        </div>
+      </li>
+      <li class="notice-item">
+        <span class="notice-ico" aria-hidden="true">📢</span>
+        <div>
+          <b>당첨자 발표는 이 페이지에서 안내합니다.</b>
+          <p>추첨은 신청 마감 후 관리자 화면에서 랜덤으로 진행됩니다.</p>
+        </div>
+      </li>
+      <li class="notice-item">
+        <span class="notice-ico" aria-hidden="true">🛡️</span>
+        <div>
+          <b>입력한 정보는 이벤트 목적으로만 사용합니다.</b>
+          <p>닉네임과 인스타그램 계정은 추첨·당첨 안내·배송 목적 외에는 쓰지 않습니다.</p>
+        </div>
+      </li>
+    </ul>
+    <p class="disclaimer">본 이벤트는 팬이 운영하는 비공식 이벤트이며, 원작자·제작사 및 공식 행사와 무관합니다.</p>
+  </section>
+
+  <!-- APPLY -->
+  <section class="panel apply-panel" id="apply" aria-labelledby="applyTitle">
+    <div class="apply-copy">
+      <p class="sec-kicker">APPLY</p>
+      <h2 id="applyTitle">나눔 신청</h2>
+      <p class="apply-lead">닉네임과 인스타그램 계정만 입력하면 참여 완료!<br>마감 후 랜덤 추첨으로 당첨자를 뽑습니다.</p>
+      <div class="apply-meta">
+        <span>마감 <b id="applyDeadline">2026-12-04 23:59</b></span>
+        <span>당첨 <b id="applyWinners">10명</b></span>
+      </div>
+      <ul class="apply-checks">
+        <li>신청은 <b>무료</b>입니다.</li>
+        <li>당첨 시 배송비가 발생할 수 있습니다.</li>
+        <li>당첨자에게는 특전 세트를 한 번에 보내드립니다.</li>
+      </ul>
+    </div>
+
+    <div class="apply-card">
+      <form id="applyForm" novalidate>
+        <div class="field">
+          <label for="nickname">닉네임</label>
+          <input id="nickname" name="nickname" type="text" maxlength="20" placeholder="예: 메구밍러버" autocomplete="nickname" required>
+          <p class="field-hint">최대 20자</p>
+        </div>
+        <div class="field">
+          <label for="instagram">인스타그램 계정</label>
+          <div class="input-prefix">
+            <span aria-hidden="true">@</span>
+            <input id="instagram" name="instagram" type="text" maxlength="30" placeholder="megumin_crimson" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+          </div>
+          <p class="field-hint">@ 빼고 아이디만 입력해 주세요</p>
+        </div>
+        <button class="btn btn-primary btn-block" id="applySubmit" type="submit">신청하기</button>
+        <p class="form-msg" id="applyMsg" role="status" aria-live="polite"></p>
+        <p class="form-note">신청하면 위 안내 사항에 동의한 것으로 봅니다.</p>
+      </form>
+
+      <div class="apply-done" id="applyDone" hidden>
+        <div class="done-icon" aria-hidden="true">💥</div>
+        <h3>신청 완료!</h3>
+        <p class="done-line"><b id="doneNick">—</b> 님, <b id="doneHandle">@—</b> 계정으로 접수했어요.</p>
+        <p class="done-sub">마감 후 추첨 결과는 이 페이지에서 확인할 수 있습니다.</p>
+        <button class="btn btn-ghost" type="button" id="applyAnother">다른 계정으로 추가 신청</button>
+      </div>
+
+      <div class="closed-box" id="applyClosed" hidden>
+        <div class="closed-icon" aria-hidden="true">⏰</div>
+        <h3>신청이 마감되었습니다</h3>
+        <p>마감 일시 <b id="closedDeadline">2026-12-04 23:59 KST</b></p>
+        <p class="done-sub">참여해 주셔서 감사합니다. 당첨자 발표를 기다려 주세요!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section class="panel how-panel" id="how" aria-labelledby="howTitle">
+    <div class="sec-head">
+      <p class="sec-kicker">HOW IT WORKS</p>
+      <h2 id="howTitle">진행 방식</h2>
+    </div>
+    <ol class="steps">
+      <li>
+        <span class="step-no">01</span>
+        <h3>신청</h3>
+        <p>닉네임과 인스타그램 계정을 남겨 주세요. 마감 전까지 언제든 신청할 수 있습니다.</p>
+      </li>
+      <li>
+        <span class="step-no">02</span>
+        <h3>랜덤 추첨</h3>
+        <p>마감 후 관리자 화면에서 무작위로 당첨자를 뽑습니다. 신청 순서는 영향이 없습니다.</p>
+      </li>
+      <li>
+        <span class="step-no">03</span>
+        <h3>당첨 안내</h3>
+        <p>당첨자에게는 특전 세트와 배송 안내를 인스타그램 DM 등으로 전달합니다.</p>
+      </li>
+    </ol>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p class="foot-title">2026 메구밍 생일 특전 나눔 이벤트</p>
+    <p class="foot-note">본 이벤트는 팬이 운영하는 비공식 이벤트이며, 원작자·제작사와 무관합니다.</p>
+    <div class="foot-row">
+      <span class="foot-copy">© 2026 Megumin Birthday Fan Event</span>
+      <button class="foot-admin" id="footAdminBtn" type="button">관리자</button>
+    </div>
+  </div>
+</footer>
+
+<!-- ADMIN MODAL -->
+<div class="modal" id="adminModal" hidden>
+  <div class="modal-backdrop" data-close="admin"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <header class="modal-head">
+      <h2 id="adminTitle">관리자</h2>
+      <button class="icon-btn" type="button" data-close="admin" aria-label="닫기">✕</button>
+    </header>
+
+    <div id="adminLogin" class="admin-login">
+      <p class="admin-lead">관리자 비밀번호를 입력해 주세요.</p>
+      <form id="adminLoginForm">
+        <div class="field">
+          <label for="adminPw">비밀번호</label>
+          <input id="adminPw" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit" id="adminLoginBtn">로그인</button>
+        <p class="form-msg" id="adminLoginMsg" role="status" aria-live="polite"></p>
+      </form>
+      <p class="demo-note" id="demoNote" hidden>
+        <b>연습(데모) 모드</b>입니다. 아무 비밀번호나 입력하면 관리자 화면이 열립니다.<br>
+        이 모드의 신청자는 <b>이 브라우저에만</b> 저장되며, Apps Script URL을 연결하면 실제 서버로 바뀝니다.
+      </p>
+    </div>
+
+    <div id="adminPanel" class="admin-panel" hidden>
+      <div class="admin-status">
+        <span class="pill" id="modePill">—</span>
+        <span class="admin-status-text" id="apiState">—</span>
+      </div>
+
+      <details class="api-box" id="apiBox">
+        <summary>Apps Script URL 설정</summary>
+        <div class="api-body">
+          <div class="field">
+            <label for="apiUrl">웹 앱 URL</label>
+            <input id="apiUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" spellcheck="false">
+          </div>
+          <div class="row">
+            <button class="btn btn-sm btn-ghost" type="button" id="apiSaveBtn">이 브라우저에 저장</button>
+            <button class="btn btn-sm btn-ghost" type="button" id="apiTestBtn">연결 테스트</button>
+            <button class="btn btn-sm btn-ghost" type="button" id="apiClearBtn">해제</button>
+          </div>
+          <p class="form-msg" id="apiMsg" role="status" aria-live="polite"></p>
+          <p class="api-hint">모든 방문자에게 적용하려면 <code>config.js</code>의 <code>apiUrl</code>에 같은 주소를 넣고 저장소에 커밋하세요.</p>
+          <pre class="code-hint" id="apiCodeHint"></pre>
+        </div>
+      </details>
+
+      <section class="admin-sec">
+        <h3>이벤트 설정</h3>
+        <div class="admin-form2">
+          <div class="field">
+            <label for="setWinnerCount">당첨 인원</label>
+            <input id="setWinnerCount" type="number" min="1" max="200" step="1" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="setDeadline">신청 마감 (KST)</label>
+            <input id="setDeadline" type="datetime-local">
+          </div>
+        </div>
+        <button class="btn btn-primary btn-sm" type="button" id="saveSettingsBtn">설정 저장</button>
+        <p class="form-msg" id="settingsMsg" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="admin-sec">
+        <h3>신청자 <span class="count-badge" id="applicantCountBadge">0</span></h3>
+        <div class="admin-tools">
+          <button class="btn btn-sm btn-ghost" type="button" id="refreshBtn">새로고침</button>
+          <button class="btn btn-sm btn-ghost" type="button" id="csvBtn">CSV 내보내기</button>
+          <button class="btn btn-sm btn-ghost" type="button" id="seedBtn" hidden>샘플 24명 넣기</button>
+          <button class="btn btn-sm btn-ghost" type="button" id="clearDemoBtn" hidden>데모 데이터 비우기</button>
+        </div>
+        <div class="table-wrap">
+          <table class="applicant-table">
+            <thead>
+              <tr><th>#</th><th>닉네임</th><th>인스타그램</th><th>신청 시각</th><th><span class="sr-only">삭제</span></th></tr>
+            </thead>
+            <tbody id="applicantRows"></tbody>
+          </table>
+        </div>
+        <p class="empty-note" id="applicantEmpty" hidden>아직 신청자가 없습니다.</p>
+      </section>
+
+      <section class="admin-sec draw-sec">
+        <h3>랜덤 추첨</h3>
+        <p class="draw-lead">신청자 <b id="drawPoolCount">0</b>명 중 <b id="drawWinnerCount">10</b>명을 뽑습니다.<br>추첨을 시작하면 화면이 자동으로 녹화됩니다.</p>
+        <button class="btn btn-draw" type="button" id="drawBtn">💥 추첨 시작</button>
+        <div class="last-draw" id="lastDrawBox" hidden>
+          <p class="last-draw-head">마지막 추첨 <span id="lastDrawAt"></span></p>
+          <p class="last-draw-list" id="lastDrawList"></p>
+        </div>
+        <p class="form-msg" id="drawMsg" role="status" aria-live="polite"></p>
+      </section>
+
+      <div class="admin-foot">
+        <button class="btn btn-sm btn-ghost" type="button" id="logoutBtn">로그아웃</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DRAW STAGE -->
+<div class="draw-stage" id="drawStage" hidden>
+  <div class="draw-frame">
+    <canvas id="drawCanvas" width="1280" height="720" aria-label="랜덤 추첨 애니메이션"></canvas>
+    <div class="rec-badge" id="recBadge" hidden><span class="dot" aria-hidden="true"></span> 녹화 중</div>
+  </div>
+  <div class="draw-controls">
+    <button class="btn btn-sm btn-ghost" type="button" id="drawAgainBtn" hidden>다시 추첨</button>
+    <button class="btn btn-sm btn-primary" type="button" id="saveVideoBtn" disabled>영상 저장</button>
+    <button class="btn btn-sm btn-primary" type="button" id="saveImageBtn" disabled>이미지 저장</button>
+    <button class="btn btn-sm btn-ghost" type="button" id="drawCloseBtn">닫기</button>
+  </div>
+  <p class="draw-hint">ESC 키로 닫을 수 있어요 · 영상은 추첨이 끝나면 저장할 수 있습니다</p>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -578,6 +578,7 @@
   function openAdmin() {
     if (state.authed) {
       showAdminPanel();
+      refreshApplicants(true);
     } else {
       if (dom.adminPanel) dom.adminPanel.hidden = true;
       if (dom.adminLogin) dom.adminLogin.hidden = false;

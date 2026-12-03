@@ -1066,10 +1066,10 @@
       for (var i = 0; i < n; i++) {
         var edge = i % 4;
         var sx, sy;
-        if (edge === 0) { sx = -180 - Math.random() * 200; sy = Math.random() * H; }
-        else if (edge === 1) { sx = W + 180 + Math.random() * 200; sy = Math.random() * H; }
-        else if (edge === 2) { sx = Math.random() * W; sy = -110 - Math.random() * 160; }
-        else { sx = Math.random() * W; sy = H + 110 + Math.random() * 160; }
+        if (edge === 0) { sx = -70 - Math.random() * 110; sy = Math.random() * H; }
+        else if (edge === 1) { sx = W + 70 + Math.random() * 110; sy = Math.random() * H; }
+        else if (edge === 2) { sx = Math.random() * W; sy = -50 - Math.random() * 80; }
+        else { sx = Math.random() * W; sy = H + 50 + Math.random() * 80; }
         list.push({
           text: entries[i].handle,
           sx: sx,
@@ -1103,8 +1103,24 @@
     }
 
     function paintGather(g, t) {
+      // 상단 라벨
+      var headA = clamp(t / 460, 0, 1);
+      g.globalAlpha = headA;
+      g.textAlign = 'center';
+      g.textBaseline = 'alphabetic';
+      g.font = '700 15px ' + FONT;
+      g.fillStyle = 'rgba(255,206,140,0.85)';
+      g.fillText('2026 MEGUMIN BIRTHDAY  ·  SPECIAL GIVEAWAY', W / 2, 58);
+      g.font = '400 34px ' + DISPLAY;
+      g.fillStyle = '#fff3e0';
+      g.shadowColor = 'rgba(255,120,50,0.5)';
+      g.shadowBlur = 18;
+      g.fillText('참가자 ' + labels.length + '명', W / 2, 104);
+      g.shadowBlur = 0;
+      g.globalAlpha = 1;
+
       // 소용돌이 궤적
-      var swirlAlpha = 0.06 + 0.1 * clamp(t / T.gatherEnd, 0, 1);
+      var swirlAlpha = 0.1 + 0.16 * clamp(t / T.gatherEnd, 0, 1);
       for (var k = 0; k < 3; k++) {
         g.beginPath();
         var baseR = 120 + k * 105;
@@ -1137,7 +1153,7 @@
         var st = labelState(l, t);
         var alpha;
         if (t < T.chargeEnd) {
-          alpha = (0.25 + 0.75 * st.ease) * (t < 260 ? t / 260 : 1);
+          alpha = (0.55 + 0.45 * st.ease) * (t < 200 ? t / 200 : 1);
         } else {
           var out = (t - T.chargeEnd) / 620;
           alpha = clamp(1 - out, 0, 1);
@@ -1149,9 +1165,9 @@
         g.font = '700 ' + size.toFixed(1) + 'px ' + FONT;
         g.textAlign = 'center';
         g.textBaseline = 'middle';
-        g.shadowColor = 'rgba(255,160,80,' + (0.55 * alpha).toFixed(3) + ')';
-        g.shadowBlur = 10 + 16 * st.ease;
-        g.fillStyle = 'rgba(255,' + Math.round(225 - 25 * st.ease) + ',' + Math.round(205 - 45 * st.ease) + ',' + alpha.toFixed(3) + ')';
+        g.shadowColor = 'rgba(255,170,90,' + (0.7 * alpha).toFixed(3) + ')';
+        g.shadowBlur = 12 + 18 * st.ease;
+        g.fillStyle = 'rgba(255,' + Math.round(238 - 18 * st.ease) + ',' + Math.round(220 - 40 * st.ease) + ',' + alpha.toFixed(3) + ')';
         g.fillText(l.text, st.x, st.y);
         g.shadowBlur = 0;
       }
@@ -1332,23 +1348,23 @@
       g.fillText(String(rank), r.x + 23, r.y + 23.5);
 
       // 인스타 계정
-      var maxW = r.w - 40;
-      var baseSize = Math.min(30, Math.max(13, r.h * 0.2));
+      var maxW = r.w - 32;
+      var baseSize = Math.min(32, Math.max(13, r.h * 0.21));
       var fs = fitFont(g, item.handle, maxW, baseSize, 10, '800');
-      g.textAlign = 'left';
+      g.textAlign = 'center';
       g.textBaseline = 'alphabetic';
       g.fillStyle = '#ffffff';
       g.shadowColor = 'rgba(255,150,90,0.45)';
       g.shadowBlur = 14;
       g.font = '800 ' + fs + 'px ' + FONT;
-      g.fillText(truncate(g, item.handle, maxW), r.x + 16, r.y + r.h * 0.58);
+      g.fillText(truncate(g, item.handle, maxW), r.x + r.w / 2, r.y + r.h * 0.53);
       g.shadowBlur = 0;
 
       // 닉네임
       if (r.h > 74) {
         g.font = '600 13px ' + FONT;
         g.fillStyle = 'rgba(255,214,170,0.85)';
-        g.fillText(truncate(g, item.nickname || '-', r.w - 32), r.x + 16, r.y + r.h * 0.58 + 22);
+        g.fillText(truncate(g, item.nickname || '-', r.w - 32), r.x + r.w / 2, r.y + r.h * 0.53 + 24);
       }
       g.restore();
       g.globalAlpha = 1;

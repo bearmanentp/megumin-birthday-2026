@@ -144,7 +144,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   border: 1px solid var(--line-strong); background: rgba(255, 200, 97, 0.08); color: var(--gold-2);
   backdrop-filter: blur(6px);
 }
-.badge-free { background: rgba(255, 200, 97, 0.18); border-color: rgba(255, 200, 97, 0.6); color: #2b1206; font-weight: 800; }
+.badge-free {
+  background: linear-gradient(120deg, #ffe0a0 0%, #ffc861 60%, #ffab3d 100%);
+  border-color: rgba(255, 224, 160, 0.85); color: #2b1206; font-weight: 800;
+  box-shadow: 0 6px 18px rgba(255, 168, 60, 0.28);
+}
 .badge-warn { border-color: rgba(255, 160, 90, 0.45); color: #ffcfa8; background: rgba(255, 120, 60, 0.1); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .hero-scroll {

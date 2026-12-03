@@ -262,6 +262,17 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   border: 1px solid var(--line-strong);
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
 }
+.demo-apply-note {
+  margin-bottom: 16px; padding: 11px 14px; border-radius: 12px;
+  font-size: 12.5px; line-height: 1.6;
+  background: rgba(255, 170, 60, 0.1); border: 1px solid rgba(255, 170, 60, 0.3); color: #ffd6a6;
+}
+.demo-apply-note b { color: #fff; }
+.done-demo {
+  margin-top: 12px; padding: 10px 12px; border-radius: 10px;
+  font-size: 12.5px; line-height: 1.6; text-align: left;
+  background: rgba(255, 170, 60, 0.1); border: 1px solid rgba(255, 170, 60, 0.28); color: #ffd6a6;
+}
 .field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 16px; }
 .field label { font-size: 13px; font-weight: 700; color: #f0dccd; letter-spacing: 0.02em; }
 .field input {

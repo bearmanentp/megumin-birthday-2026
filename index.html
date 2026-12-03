@@ -86,7 +86,7 @@
         <span class="stat-note" id="countdownNote">마감까지</span>
       </div>
     </div>
-    <p class="mode-banner" id="modeBanner" hidden></p>
+        <p class="mode-banner" id="modeBanner" hidden></p>
   </section>
 
   <!-- NOTICE -->
@@ -167,6 +167,9 @@
     </div>
 
     <div class="apply-card">
+      <p class="demo-apply-note" id="demoApplyNote" hidden>
+        <b>연습(데모) 모드</b>입니다. 지금 보내는 신청은 실제로 접수되지 않고 이 브라우저에만 저장됩니다.
+      </p>
       <form id="applyForm" novalidate>
         <div class="field">
           <label for="nickname">닉네임</label>
@@ -191,6 +194,7 @@
         <h3>신청 완료!</h3>
         <p class="done-line"><b id="doneNick">—</b> 님, <b id="doneHandle">@—</b> 계정으로 접수했어요.</p>
         <p class="done-sub">마감 후 추첨 결과는 이 페이지에서 확인할 수 있습니다.</p>
+        <p class="done-demo" id="doneDemo" hidden>⚠️ 연습(데모) 모드라 실제 접수는 되지 않았습니다. 운영 전에 Apps Script를 연결해 주세요.</p>
         <button class="btn btn-ghost" type="button" id="applyAnother">다른 계정으로 추가 신청</button>
       </div>
 

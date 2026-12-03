@@ -388,6 +388,8 @@
       }
     }
     if (dom.demoNote) dom.demoNote.hidden = server;
+    if (dom.demoApplyNote) dom.demoApplyNote.hidden = server;
+    if (dom.doneDemo) dom.doneDemo.hidden = server;
     if (dom.modePill) {
       dom.modePill.textContent = server ? '서버 연결 모드' : '연습(데모) 모드';
       dom.modePill.className = 'pill' + (server ? ' server' : '');
@@ -1764,6 +1766,8 @@
       statCountdown: $('#statCountdown'),
       countdownNote: $('#countdownNote'),
       modeBanner: $('#modeBanner'),
+      demoApplyNote: $('#demoApplyNote'),
+      doneDemo: $('#doneDemo'),
 
       applyForm: $('#applyForm'),
       applyDone: $('#applyDone'),

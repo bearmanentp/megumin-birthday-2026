@@ -1079,6 +1079,7 @@
           spin: (0.55 + Math.random() * 0.7) * (i % 2 ? 1 : -1),
           delay: Math.random() * 480,
           radius: 360 + Math.random() * 340,
+          ring: 92 + Math.random() * 52,
           drift: (Math.random() - 0.5) * 90,
           size: 17 + Math.round(Math.random() * 5),
           vx: 0,
@@ -1093,13 +1094,18 @@
       var p = clamp((t - l.delay) / dur, 0, 1);
       var ease = 1 - Math.pow(1 - p, 3);
       var ang = l.ang + t * 0.00092 * l.spin;
-      var rad = lerp(l.radius, 20, ease);
-      var tx = W / 2 + Math.cos(ang) * rad * 1.45;
-      var ty = H / 2 + Math.sin(ang) * rad * 0.82 + l.drift * (1 - ease);
+      var rad = lerp(l.radius, l.ring, ease);
+      // 폭발 직전, 중앙으로 빨려듬
+      var pullStart = T.chargeEnd - 280;
+      var collapse = t > pullStart ? clamp((t - pullStart) / 280, 0, 1) : 0;
+      rad *= (1 - 0.88 * collapse);
+      var tx = W / 2 + Math.cos(ang) * rad * 1.55;
+      var ty = H / 2 + Math.sin(ang) * rad * 0.9 + l.drift * (1 - ease) * 0.5;
       return {
         x: lerp(l.sx, tx, ease),
         y: lerp(l.sy, ty, ease),
-        ease: ease
+        ease: ease,
+        collapse: collapse
       };
     }
 
@@ -1154,7 +1160,7 @@
         var st = labelState(l, t);
         var alpha;
         if (t < T.chargeEnd) {
-          alpha = (0.55 + 0.45 * st.ease) * (t < 200 ? t / 200 : 1);
+          alpha = (0.62 + 0.38 * st.ease) * (t < 200 ? t / 200 : 1);
         } else {
           var out = (t - T.chargeEnd) / 620;
           alpha = clamp(1 - out, 0, 1);
@@ -1162,7 +1168,7 @@
           st.y = H / 2 + (st.y - H / 2) * (1 + out * 2.6);
         }
         if (alpha <= 0.01) continue;
-        var size = l.size + 6 * st.ease;
+        var size = l.size + 3 * st.ease + 4 * st.collapse;
         g.font = '700 ' + size.toFixed(1) + 'px ' + FONT;
         g.textAlign = 'center';
         g.textBaseline = 'middle';
@@ -1194,18 +1200,7 @@
       }
     }
 
-    function paintBoom(g, t) {
-      var p = (t - T.boomStart) / 1000;
-      if (p < 0) return;
-
-      // 섬광
-      var flash = Math.max(0, 1 - p / 0.42);
-      if (flash > 0) {
-        g.fillStyle = 'rgba(255,245,220,' + (0.85 * flash * flash).toFixed(3) + ')';
-        g.fillRect(0, 0, W, H);
-      }
-
-      // 파티클
+    function paintSparks(g) {
       for (var i = 0; i < sparks.length; i++) {
         var s = sparks[i];
         s.age += 0.016;
@@ -1227,6 +1222,21 @@
         g.fill();
       }
       g.globalAlpha = 1;
+    }
+
+    function paintBoom(g, t) {
+      var p = (t - T.boomStart) / 1000;
+      if (p < 0) return;
+
+      // 섬광
+      var flash = Math.max(0, 1 - p / 0.42);
+      if (flash > 0) {
+        g.fillStyle = 'rgba(255,245,220,' + (0.85 * flash * flash).toFixed(3) + ')';
+        g.fillRect(0, 0, W, H);
+      }
+
+      // 파티클
+      paintSparks(g);
 
       // 충격파 링
       if (p < 0.7) {
@@ -1471,6 +1481,7 @@
           paintBoom(ctx, t);
         }
       } else {
+        paintSparks(ctx);
         paintConfetti(ctx, t);
         paintResults(ctx, t);
       }
